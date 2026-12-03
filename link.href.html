@@ -8,13 +8,12 @@
 
 <style>
 :root {
-    --bg: #f2edfc;
+    --bg: #eef2ff;
     --card: #ffffff;
-    --field: #f7f3ff;
-    --line: #e1d5f5;
-    --text: #352653;
-    --muted: #806e9b;
-    --accent: #7952b3;
+    --field: #f5f3ff;
+    --line: #ddd6fe;
+    --text: #312e81;
+    --accent: #7c3aed;
 }
 
 * {
@@ -22,57 +21,66 @@
 }
 
 html {
-    background: var(--bg);
+    background: linear-gradient(135deg, #dbeafe, #ede9fe, #fce7f3);
     padding: 0 16px;
-    color-scheme: light;
+    min-height: 100%;
 }
 
 body {
-    max-width: 480px;
-    margin: 70px auto;
-    padding: 38px;
+    max-width: 520px;
+    margin: 100px auto;
+    padding: 35px;
     background: var(--card);
     color: var(--text);
     border: 1px solid var(--line);
     border-top: 5px solid var(--accent);
-    border-radius: 22px;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    box-shadow: 0 12px 35px rgba(80, 50, 130, 0.12);
-}
-
-h1 {
-    font-size: 1.9rem;
-    color: #49316f;
-    margin: 30px 0 24px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
+    border-radius: 20px;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(76, 29, 149, 0.12);
 }
 
 a {
     color: var(--accent);
     font-weight: 600;
     text-decoration: none;
-    transition: all 0.3s ease;
+    transition: 0.3s;
 }
 
 a:hover {
-    color: #a17bd9;
+    color: #4c1d95;
+    text-decoration: underline;
+}
+
+body > a {
+    display: block;
+    text-align: left;
+    font-size: 15px;
+}
+
+h1 {
+    font-size: 2rem;
+    margin: 30px 0;
+    color: #4c1d95;
+    letter-spacing: 1px;
 }
 
 #targetLink {
     display: block;
-    padding: 20px;
+    padding: 22px;
     text-align: center;
-    text-decoration: none;
-    background: #f5efff;
-    border: 2px dashed #cbb5ed;
-    border-radius: 16px;
-    transition: all 0.3s ease;
+    background: var(--field);
+    border: 2px dashed var(--accent);
+    border-radius: 14px;
+    color: var(--accent);
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: 0.3s;
 }
 
 #targetLink:hover {
-    background: #ebe2ff;
-    border-color: var(--accent);
+    background: #ede9fe;
+    border-color: #4c1d95;
     transform: translateY(-2px);
 }
 
@@ -81,35 +89,53 @@ a:hover {
     padding: 15px;
     font: inherit;
     font-weight: 700;
+    font-size: 1rem;
     cursor: pointer;
-    background: linear-gradient(135deg, #6941a5, #9270d6);
+    background: var(--accent);
     color: white;
-    border: 0;
+    border: none;
     border-radius: 12px;
-    transition: all 0.3s ease;
-    box-shadow: 0 5px 15px rgba(105, 65, 165, 0.2);
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(76, 29, 149, 0.15);
 }
 
 #readHrefBtn:hover {
-    background: linear-gradient(135deg, #55318e, #7952c9);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(105, 65, 165, 0.3);
+    background: #4c1d95;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(76, 29, 149, 0.2);
 }
 
 #hrefOutput {
     margin: 20px 0 0;
     padding: 18px;
-    background: #f5efff;
-    border-left: 5px solid var(--accent);
-    border-radius: 12px;
-    font-family: 'Courier New', monospace;
+    background: var(--field);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    font-family: ui-monospace, Consolas, monospace;
     overflow-wrap: anywhere;
-    color: #493078;
+    color: #4338ca;
     line-height: 1.6;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
 }
 
 #hrefOutput:empty {
     display: none;
+}
+
+@media (max-width: 480px) {
+    body {
+        margin: 60px auto;
+        padding: 22px;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    #targetLink, #hrefOutput {
+        padding: 16px 10px;
+        font-size: 1rem;
+    }
 }
 </style>
 </head>
@@ -131,6 +157,7 @@ a:hover {
 <p id="hrefOutput"></p>
 
 <script>
+
 const linkEl = document.getElementById("targetLink");
 const btn = document.getElementById("readHrefBtn");
 const out = document.getElementById("hrefOutput");
@@ -138,6 +165,7 @@ const out = document.getElementById("hrefOutput");
 btn.addEventListener("click", () => {
     out.textContent = linkEl.getAttribute("href");
 });
+
 </script>
 
 </body>

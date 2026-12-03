@@ -1,160 +1,47 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>04 - Read a Link</title>
-
-<style>
-:root {
-    --bg: #eef2ff;
-    --card: #ffffff;
-    --field: #f5f3ff;
-    --line: #ddd6fe;
-    --text: #312e81;
-    --accent: #7c3aed;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-html {
-    background: linear-gradient(135deg, #dbeafe, #ede9fe, #fce7f3);
-    padding: 0 16px;
-    min-height: 100%;
-}
-
-body {
-    max-width: 520px;
-    margin: 100px auto;
-    padding: 35px;
-    background: var(--card);
-    color: var(--text);
-    border: 1px solid var(--line);
-    border-top: 5px solid var(--accent);
-    border-radius: 20px;
-    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
-    text-align: center;
-    box-shadow: 0 15px 40px rgba(76, 29, 149, 0.12);
-}
-
-a {
-    color: var(--accent);
-    font-weight: 600;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-a:hover {
-    color: #4c1d95;
-    text-decoration: underline;
-}
-
-body > a {
-    display: block;
-    text-align: left;
-    font-size: 15px;
-}
-
-h1 {
-    font-size: 2rem;
-    margin: 30px 0;
-    color: #4c1d95;
-    letter-spacing: 1px;
-}
-
-#targetLink {
-    display: block;
-    padding: 22px;
-    text-align: center;
-    background: var(--field);
-    border: 2px dashed var(--accent);
-    border-radius: 14px;
-    color: var(--accent);
-    font-size: 1.1rem;
-    font-weight: 600;
-    transition: 0.3s;
-}
-
-#targetLink:hover {
-    background: #ede9fe;
-    border-color: #4c1d95;
-    transform: translateY(-2px);
-}
-
-#readHrefBtn {
-    width: 100%;
-    padding: 15px;
-    font: inherit;
-    font-weight: 700;
-    font-size: 1rem;
-    cursor: pointer;
-    background: var(--accent);
-    color: white;
-    border: none;
-    border-radius: 12px;
-    transition: 0.3s;
-    box-shadow: 0 5px 15px rgba(76, 29, 149, 0.15);
-}
-
-#readHrefBtn:hover {
-    background: #4c1d95;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(76, 29, 149, 0.2);
-}
-
-#hrefOutput {
-    margin: 20px 0 0;
-    padding: 18px;
-    background: var(--field);
-    border: 2px solid var(--accent);
-    border-radius: 14px;
-    font-family: ui-monospace, Consolas, monospace;
-    overflow-wrap: anywhere;
-    color: #4338ca;
-    line-height: 1.6;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
-}
-
-#hrefOutput:empty {
-    display: none;
-}
-
-@media (max-width: 480px) {
-    body {
-        margin: 60px auto;
-        padding: 22px;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>04 - Read a Link</title>
+  <style>
+    :root { --card: #ffffff; --field: #f5f3ff; --line: #ddd6fe; --text: #312e81; --accent: #7c3aed; --dark: #4c1d95; }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; padding: 0 16px; background: linear-gradient(135deg, #dbeafe, #ede9fe, #fce7f3); }
+    body { max-width: 520px; margin: 100px auto; padding: 35px; background: var(--card); color: var(--text); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: 20px; font-family: system-ui, "Segoe UI", Roboto, sans-serif; text-align: center; box-shadow: 0 15px 40px rgba(76, 29, 149, 0.12); }
+    a { color: var(--accent); font-weight: 600; text-decoration: none; transition: 0.3s; }
+    a:hover { color: var(--dark); text-decoration: underline; }
+    body > a { display: block; text-align: left; font-size: 15px; }
+    h1 { margin: 30px 0; font-size: 2rem; color: var(--dark); letter-spacing: 1px; }
+    #targetLink { display: block; padding: 22px; background: var(--field); border: 2px dashed var(--accent); border-radius: 14px; font-size: 1.1rem; }
+    #targetLink:hover { background: #ede9fe; border-color: var(--dark); transform: translateY(-2px); }
+    #readHrefBtn { width: 100%; padding: 15px; font: inherit; font-weight: 700; cursor: pointer; background: var(--accent); color: #fff; border: none; border-radius: 12px; transition: 0.3s; box-shadow: 0 5px 15px rgba(76, 29, 149, 0.15); }
+    #readHrefBtn:hover { background: var(--dark); transform: translateY(-2px); }
+    a:focus-visible, #readHrefBtn:focus-visible { outline: 3px solid var(--dark); outline-offset: 2px; }
+    #hrefOutput { margin: 20px 0 0; padding: 18px; background: var(--field); border: 2px solid var(--accent); border-radius: 14px; font-family: ui-monospace, Consolas, monospace; color: #4338ca; overflow-wrap: anywhere; }
+    #hrefOutput:empty { display: none; }
+    @media (max-width: 480px) {
+      body { margin: 60px auto; padding: 22px; }
+      h1 { font-size: 1.6rem; }
+      #targetLink, #hrefOutput { padding: 16px 10px; font-size: 1rem; }
     }
-
-    h1 {
-        font-size: 1.6rem;
-    }
-
-    #targetLink, #hrefOutput {
-        padding: 16px 10px;
-        font-size: 1rem;
-    }
-}
-</style>
+  </style>
 </head>
 <body>
-<a href="index.html">← Back to Home</a>
-<h1>Read a Link</h1>
-<p><a id="targetLink" href="https://developer.mozilla.org/">MDN Web Docs</a></p>
-<button id="readHrefBtn" type="button">Get href</button>
-<p id="hrefOutput"></p>
+  <a href="index.html">← Back to Home</a>
+  <h1>Read a Link</h1>
+  <p><a id="targetLink" href="https://developer.mozilla.org/">MDN Web Docs</a></p>
+  <button id="readHrefBtn" type="button">Get href</button>
+  <p id="hrefOutput"></p>
 
-<script>
-const linkEl = document.getElementById("targetLink");
-const btn = document.getElementById("readHrefBtn");
-const out = document.getElementById("hrefOutput");
+  <script>
+    const linkEl = document.getElementById("targetLink");
+    const btn = document.getElementById("readHrefBtn");
+    const out = document.getElementById("hrefOutput");
 
-btn.addEventListener("click", () => {
-out.textContent = linkEl.getAttribute("href");
-});
-</script>
+    btn.addEventListener("click", () => {
+      out.textContent = linkEl.getAttribute("href");
+    });
+  </script>
 </body>
 </html>
-

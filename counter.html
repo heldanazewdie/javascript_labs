@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>01 - Click Counter</title>
+</head>
+<style>
+:root { --bg:#0f1117; --card:#191c25; --field:#11131a; --line:#2c3140; --text:#e8eaf0; --accent:#f7df1e; }
+* { box-sizing: border-box; }
+
+html {
+background: var(--bg);
+padding: 0 16px;
+color-scheme: dark;
+}
+
+body {
+max-width: 480px;
+margin: 48px auto;
+padding: 32px;
+background: var(--card);
+color: var(--text);
+border: 1px solid var(--line);
+border-top: 4px solid var(--accent);
+border-radius: 14px;
+font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+text-align: center;
+}
+
+a { display: block; text-align: left; color: var(--accent); }
+
+#incBtn {
+padding: 14px 32px;
+font: inherit;
+font-weight: 600;
+cursor: pointer;
+background: var(--accent);
+color: #111;
+border: 0;
+border-radius: 999px;
+}
+
+#incBtn:hover { filter: brightness(1.1); }
+#incBtn:active { transform: scale(0.96); }
+
+#count {
+margin-top: 24px;
+padding: 20px;
+background: var(--field);
+border: 1px solid var(--line);
+border-radius: 10px;
+color: var(--accent);
+font-family: ui-monospace, Consolas, monospace;
+line-height: 1.2;
+overflow-wrap: anywhere;
+}
+</style>
+
+<body>
+<a href="index.html">← Back to Home</a>
+<h1>Click Counter</h1>
+<button id="incBtn" type="button">Click Me</button>
+<p id="count" style="font-size: 16px;">0</p>
+
+<script>
+const btn = document.getElementById("incBtn");
+const countEl = document.getElementById("count");
+let count = 0;
+
+btn.addEventListener("click", () => {
+count += 1;
+countEl.textContent = String(count);
+countEl.style.fontSize = ${16 + count * 2}px;
+});
+</script>
+</body>
+</html>

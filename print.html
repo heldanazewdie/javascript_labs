@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>08 - Print the Page</title>
+
+<style>
+:root {
+    --bg: #f2edfc;
+    --card: #ffffff;
+    --line: #e1d5f5;
+    --text: #352653;
+    --accent: #7952b3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--bg);
+    padding: 0 16px;
+    color-scheme: light;
+}
+
+body {
+    max-width: 480px;
+    margin: 70px auto;
+    padding: 38px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--accent);
+    border-radius: 22px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    text-align: center;
+    line-height: 1.7;
+    box-shadow: 0 12px 35px rgba(80, 50, 130, 0.12);
+}
+
+a {
+    display: block;
+    text-align: left;
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+a:hover {
+    color: #a17bd9;
+}
+
+h1 {
+    font-size: 1.9rem;
+    color: #49316f;
+    margin: 30px 0 20px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+p {
+    color: #806e9b;
+    margin-bottom: 25px;
+}
+
+#printBtn {
+    padding: 15px 35px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    background: linear-gradient(135deg, #6941a5, #9270d6);
+    color: white;
+    border: 0;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(105, 65, 165, 0.2);
+}
+
+#printBtn:hover {
+    background: linear-gradient(135deg, #55318e, #7952c9);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(105, 65, 165, 0.3);
+}
+
+@media print {
+    html, body {
+        background: #fff;
+        color: #000;
+    }
+
+    body {
+        max-width: none;
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+    }
+
+    a, #printBtn {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<a href="index.html">← Back to Home</a>
+
+<h1>Print the Page</h1>
+
+<p>Click the button below to open the browser print dialog for this page.</p>
+
+<button id="printBtn" type="button">Print Page</button>
+
+<script>
+document.getElementById("printBtn").addEventListener("click", () => {
+    window.print();
+});
+</script>
+
+</body>
+</html>

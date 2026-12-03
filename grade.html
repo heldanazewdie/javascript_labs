@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>06 - Grade Calculator</title>
+
+<style>
+:root {
+    --bg: #f2edfc;
+    --card: #ffffff;
+    --field: #f7f3ff;
+    --line: #e1d5f5;
+    --text: #352653;
+    --muted: #806e9b;
+    --accent: #7952b3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--bg);
+    padding: 0 16px;
+    color-scheme: light;
+}
+
+body {
+    max-width: 440px;
+    margin: 70px auto;
+    padding: 38px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--accent);
+    border-radius: 22px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    box-shadow: 0 12px 35px rgba(80, 50, 130, 0.12);
+}
+
+h1 {
+    font-size: 1.9rem;
+    color: #49316f;
+    margin: 30px 0;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+a:hover {
+    color: #a17bd9;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 14px;
+    font: inherit;
+    background: var(--field);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(121, 82, 179, 0.15);
+}
+
+input::placeholder {
+    color: #aa9bbb;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    background: linear-gradient(135deg, #6941a5, #9270d6);
+    color: white;
+    border: 0;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(105, 65, 165, 0.2);
+}
+
+button:hover {
+    background: linear-gradient(135deg, #55318e, #7952c9);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(105, 65, 165, 0.3);
+}
+
+#gradeOutput {
+    margin: 22px 0 0;
+    padding: 20px;
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    background: #f5efff;
+    color: #7045a8;
+    border: 1px solid #d8c5f5;
+    border-radius: 14px;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+#gradeOutput:empty {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<a href="index.html">← Back to Home</a>
+
+<h1>Grade Calculator</h1>
+
+<label for="studentName">Name:</label>
+<input id="studentName" type="text" placeholder="Student name" />
+
+<label for="studentMark">Mark (0-100):</label>
+<input id="studentMark" type="number" min="0" max="100" />
+
+<button id="calcGradeBtn" type="button">Calculate Grade</button>
+
+<p id="gradeOutput"></p>
+
+<script>
+const nameInput = document.getElementById("studentName");
+const markInput = document.getElementById("studentMark");
+const calcBtn = document.getElementById("calcGradeBtn");
+const outEl = document.getElementById("gradeOutput");
+
+calcBtn.addEventListener("click", () => {
+
+    const name = nameInput.value.trim() || "Student";
+    const mark = Number(markInput.value);
+
+    if (
+        markInput.value.trim() === "" ||
+        Number.isNaN(mark) ||
+        mark < 0 ||
+        mark > 100
+    ) {
+        outEl.textContent = "Please enter a valid mark between 0 and 100.";
+        return;
+    }
+
+    let grade;
+
+    if (mark >= 90) grade = "A";
+    else if (mark >= 80) grade = "B";
+    else if (mark >= 70) grade = "C";
+    else if (mark >= 60) grade = "D";
+    else grade = "F";
+
+    outEl.textContent = `${name}: ${mark} → ${grade}`;
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>09 - Day and Time</title>
+</head>
+
+<style>
+:root {
+    --bg: #eef2ff;
+    --card: #ffffff;
+    --field: #f5f3ff;
+    --line: #ddd6fe;
+    --text: #312e81;
+    --accent: #7c3aed;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: linear-gradient(135deg, #dbeafe, #ede9fe, #fce7f3);
+    padding: 0 16px;
+    min-height: 100%;
+}
+
+body {
+    max-width: 520px;
+    margin: 100px auto;
+    padding: 35px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--accent);
+    border-radius: 20px;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(76, 29, 149, 0.12);
+}
+
+a {
+    display: block;
+    text-align: left;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+a:hover {
+    color: #4c1d95;
+    text-decoration: underline;
+}
+
+h1 {
+    font-size: 2rem;
+    margin: 30px 0;
+    color: #4c1d95;
+    letter-spacing: 1px;
+}
+
+#dayLine, #timeLine {
+    margin: 18px 0 0;
+    padding: 22px;
+    background: var(--field);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    font-family: ui-monospace, Consolas, monospace;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+}
+
+#dayLine {
+    font-size: 1.2rem;
+    color: #4338ca;
+}
+
+#timeLine {
+    font-size: 1.3rem;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    background: #f5f3ff;
+    font-weight: bold;
+}
+
+@media (max-width: 480px) {
+    body {
+        margin: 60px auto;
+        padding: 22px;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    #dayLine, #timeLine {
+        padding: 16px 10px;
+        font-size: 1rem;
+    }
+}
+</style>
+
+<body>
+<a href="index.html">← Back to Home</a>
+<h1>Day and Time</h1>
+<p id="dayLine"></p>
+<p id="timeLine"></p>
+
+<script>
+const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const now = new Date();
+
+const dayName = days[now.getDay()];
+const hours24 = now.getHours();
+const period = hours24 >= 12 ? "PM" : "AM";
+let hours12 = hours24 % 12;
+if (hours12 === 0) hours12 = 12;
+
+const minutes = String(now.getMinutes()).padStart(2, "0");
+const seconds = String(now.getSeconds()).padStart(2, "0");
+
+document.getElementById("dayLine").textContent = Today is: ${dayName}.;
+document.getElementById("timeLine").textContent =
+Current time is: ${hours12} ${period} : ${minutes} : ${seconds};
+</script>
+</body>
+</html>

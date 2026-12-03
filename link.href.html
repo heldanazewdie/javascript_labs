@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>04 - Read a Link</title>
+
+<style>
+:root {
+    --bg: #f2edfc;
+    --card: #ffffff;
+    --field: #f7f3ff;
+    --line: #e1d5f5;
+    --text: #352653;
+    --accent: #7952b3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--bg);
+    padding: 0 16px;
+    color-scheme: light;
+}
+
+body {
+    max-width: 480px;
+    margin: 70px auto;
+    padding: 38px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--accent);
+    border-radius: 22px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    box-shadow: 0 12px 35px rgba(80, 50, 130, 0.12);
+}
+
+h1 {
+    font-size: 1.9rem;
+    color: #49316f;
+    margin: 30px 0 24px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: #a17bd9;
+}
+
+#targetLink {
+    display: block;
+    padding: 20px;
+    text-align: center;
+    text-decoration: none;
+    background: #f5efff;
+    border: 2px dashed #cbb5ed;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+}
+
+#targetLink:hover {
+    background: #ebe2ff;
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+#readHrefBtn {
+    width: 100%;
+    padding: 15px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    background: linear-gradient(135deg, #6941a5, #9270d6);
+    color: white;
+    border: 0;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(105, 65, 165, 0.2);
+}
+
+#readHrefBtn:hover {
+    background: linear-gradient(135deg, #55318e, #7952c9);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(105, 65, 165, 0.3);
+}
+
+#hrefOutput {
+    margin: 20px 0 0;
+    padding: 18px;
+    background: #f5efff;
+    border-left: 5px solid var(--accent);
+    border-radius: 12px;
+    font-family: 'Courier New', monospace;
+    overflow-wrap: anywhere;
+    color: #493078;
+    line-height: 1.6;
+}
+
+#hrefOutput:empty {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+<a href="index.html">← Back to Home</a>
+
+<h1>Read a Link</h1>
+
+<p>
+    <a id="targetLink" href="https://developer.mozilla.org/">
+        MDN Web Docs
+    </a>
+</p>
+
+<button id="readHrefBtn" type="button">Get href</button>
+
+<p id="hrefOutput"></p>
+
+<script>
+const linkEl = document.getElementById("targetLink");
+const btn = document.getElementById("readHrefBtn");
+const out = document.getElementById("hrefOutput");
+
+btn.addEventListener("click", () => {
+    out.textContent = linkEl.getAttribute("href");
+});
+</script>
+
+</body>
+</html>
+

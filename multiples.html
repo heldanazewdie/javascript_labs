@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>02 - Sum of Multiples</title>
+
+<style>
+:root {
+    --bg: #f2edfc;
+    --card: #ffffff;
+    --field: #f7f3ff;
+    --line: #e1d5f5;
+    --text: #352653;
+    --accent: #7952b3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--bg);
+    padding: 0 16px;
+    color-scheme: light;
+}
+
+body {
+    max-width: 520px;
+    margin: 70px auto;
+    padding: 38px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--accent);
+    border-radius: 22px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(80, 50, 130, 0.12);
+}
+
+a {
+    display: block;
+    text-align: left;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+a:hover {
+    color: #a17bd9;
+    transform: translateX(-4px);
+}
+
+h1 {
+    font-size: 1.8rem;
+    line-height: 1.4;
+    margin: 30px 0 20px;
+    color: #49316f;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+#result {
+    margin: 24px 0 0;
+    padding: 32px 16px;
+    background: linear-gradient(135deg, #f5efff, #e9ddff);
+    border: 1px solid #d8c5f5;
+    border-radius: 16px;
+    color: #7045a8;
+    font-family: 'Courier New', monospace;
+    font-size: 3rem;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(100, 65, 155, 0.08);
+}
+</style>
+</head>
+
+<body>
+<a href="index.html">← Back to Home</a>
+
+<h1>Sum of Multiples of 3 or 5 Below 1000</h1>
+
+<p id="result"></p>
+
+<script>
+let sum = 0;
+
+for (let i = 1; i < 1000; i++) {
+    if (i % 3 === 0 || i % 5 === 0) {
+        sum += i;
+    }
+}
+
+document.getElementById("result").textContent = String(sum);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>05 - Full Calculator</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 30px 15px;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+a {
+    color: #60a5fa;
+    text-decoration: none;
+    font-size: 15px;
+    margin-bottom: 20px;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: #93c5fd;
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 25px;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+.calc {
+    width: 100%;
+    max-width: 320px;
+    padding: 22px;
+    box-sizing: border-box;
+    background: #1e293b;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.display {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 18px 12px;
+    font-size: 2rem;
+    font-weight: 600;
+    text-align: right;
+    background: #0f172a;
+    color: #38bdf8;
+    margin-bottom: 15px;
+    min-height: 65px;
+    border-radius: 12px;
+    overflow-x: auto;
+    border: 1px solid #334155;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+}
+
+button {
+    padding: 17px 10px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    border-radius: 12px;
+    background: #334155;
+    color: white;
+    transition: all 0.2s ease;
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+}
+
+button:hover {
+    background: #475569;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* Operator buttons */
+button[data-op] {
+    background: #2563eb;
+    color: white;
+}
+
+button[data-op]:hover {
+    background: #3b82f6;
+}
+
+/* Clear button */
+button[data-action="clear"] {
+    background: #dc2626;
+}
+
+button[data-action="clear"]:hover {
+    background: #ef4444;
+}
+
+/* Backspace button */
+button[data-action="back"] {
+    background: #d97706;
+}
+
+button[data-action="back"]:hover {
+    background: #f59e0b;
+}
+
+/* Decimal button */
+button[data-action="dot"] {
+    background: #475569;
+}
+
+/* Equal button */
+button[data-action="equals"] {
+    background: #16a34a;
+    color: white;
+}
+
+button[data-action="equals"]:hover {
+    background: #22c55e;
+}
+
+/* Responsive design */
+@media (max-width: 400px) {
+    .calc {
+        max-width: 300px;
+        padding: 16px;
+    }
+
+    button {
+        padding: 15px 8px;
+        font-size: 1rem;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<a href="index.html">← Back to Home</a>
+
+<h1>Full Calculator</h1>
+
+<div class="calc">
+    <div id="display" class="display">0</div>
+
+    <div class="keypad">
+        <button type="button" data-action="clear">C</button>
+        <button type="button" data-action="back">⌫</button>
+        <button type="button" data-op="%">%</button>
+        <button type="button" data-op="÷">÷</button>
+
+        <button type="button" data-digit="7">7</button>
+        <button type="button" data-digit="8">8</button>
+        <button type="button" data-digit="9">9</button>
+        <button type="button" data-op="×">×</button>
+
+        <button type="button" data-digit="4">4</button>
+        <button type="button" data-digit="5">5</button>
+        <button type="button" data-digit="6">6</button>
+        <button type="button" data-op="-">-</button>
+
+        <button type="button" data-digit="1">1</button>
+        <button type="button" data-digit="2">2</button>
+        <button type="button" data-digit="3">3</button>
+        <button type="button" data-op="+">+</button>
+
+        <button type="button" data-digit="0">0</button>
+        <button type="button" data-action="dot">.</button>
+        <button type="button" data-action="equals" style="grid-column: span 2;">=</button>
+    </div>
+</div>
+
+<script>
+const displayEl = document.getElementById("display");
+let firstNumber = null;
+let operator = null;
+let secondNumber = null;
+let currentInput = "0";
+let shouldResetDisplay = false;
+
+function updateDisplay(text) {
+    displayEl.textContent = text;
+}
+
+function compute(a, op, b) {
+    if (op === "+") return a + b;
+    if (op === "-") return a - b;
+    if (op === "×") return a * b;
+    if (op === "÷") {
+        if (b === 0) return "Error";
+        return a / b;
+    }
+    if (op === "%") {
+        if (b === 0) return "Error";
+        return a % b;
+    }
+    return b;
+}
+
+function clearAll() {
+    firstNumber = null;
+    operator = null;
+    secondNumber = null;
+    currentInput = "0";
+    shouldResetDisplay = false;
+    updateDisplay(currentInput);
+}
+
+function appendDigit(digit) {
+    if (shouldResetDisplay || currentInput === "Error") {
+        currentInput = digit;
+        shouldResetDisplay = false;
+    } else if (currentInput === "0") {
+        currentInput = digit;
+    } else {
+        currentInput += digit;
+    }
+    updateDisplay(currentInput);
+}
+
+function appendDot() {
+    if (shouldResetDisplay || currentInput === "Error") {
+        currentInput = "0.";
+        shouldResetDisplay = false;
+    } else if (!currentInput.includes(".")) {
+        currentInput += ".";
+    }
+    updateDisplay(currentInput);
+}
+</script>
+
+</body>
+</html>

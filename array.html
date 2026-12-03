@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>10 - Add to an Array</title>
+
+<style>
+:root {
+    --bg: #f2edfc;
+    --card: #ffffff;
+    --field: #f7f3ff;
+    --line: #e1d5f5;
+    --text: #352653;
+    --muted: #806e9b;
+    --accent: #7952b3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--bg);
+    padding: 0 16px;
+    color-scheme: light;
+}
+
+body {
+    max-width: 640px;
+    margin: 70px auto;
+    padding: 38px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--accent);
+    border-radius: 22px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    box-shadow: 0 12px 35px rgba(80, 50, 130, 0.12);
+}
+
+h1 {
+    margin: 25px 0 24px;
+    font-size: 1.9rem;
+    color: #49316f;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+a:hover {
+    color: #a17bd9;
+}
+
+label {
+    margin-right: 6px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+input {
+    margin: 0 8px 12px 0;
+    padding: 12px 14px;
+    font: inherit;
+    max-width: 100%;
+    background: var(--field);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(121, 82, 179, 0.15);
+}
+
+input::placeholder {
+    color: #aa9bbb;
+}
+
+button {
+    margin: 0 6px 12px 0;
+    padding: 12px 24px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    background: linear-gradient(135deg, #6941a5, #9270d6);
+    color: white;
+    border: 0;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(105, 65, 165, 0.2);
+}
+
+button:hover {
+    background: linear-gradient(135deg, #55318e, #7952c9);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(105, 65, 165, 0.3);
+}
+
+#displayBtn {
+    background: #f5efff;
+    color: #7045a8;
+    border: 1px solid #d8c5f5;
+    box-shadow: none;
+}
+
+#displayBtn:hover {
+    background: #ebe2ff;
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(105, 65, 165, 0.1);
+}
+
+#arrayList {
+    list-style: none;
+    padding: 0;
+    margin-top: 24px;
+}
+
+#arrayList li {
+    margin-top: 10px;
+    padding: 14px 18px;
+    background: #f5efff;
+    color: #493078;
+    border: 1px solid #e1d5f5;
+    border-left: 5px solid var(--accent);
+    border-radius: 12px;
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+#arrayList li:hover {
+    background: #ebe2ff;
+    transform: translateX(4px);
+}
+</style>
+</head>
+
+<body>
+
+<a href="index.html">← Back to Home</a>
+
+<h1>Add to an Array</h1>
+
+<label for="itemInput">Value:</label>
+
+<input id="itemInput" type="text" placeholder="Enter value" />
+
+<button id="addBtn" type="button">Add</button>
+
+<button id="displayBtn" type="button">Display</button>
+
+<ul id="arrayList"></ul>
+
+<script>
+const items = [];
+
+const itemInput = document.getElementById("itemInput");
+const addBtn = document.getElementById("addBtn");
+const displayBtn = document.getElementById("displayBtn");
+const listEl = document.getElementById("arrayList");
+
+addBtn.addEventListener("click", () => {
+
+    if (itemInput.value.trim() !== "") {
+
+        items.push(itemInput.value.trim());
+
+        itemInput.value = "";
+        itemInput.focus();
+
+    }
+
+});
+
+displayBtn.addEventListener("click", () => {
+
+    listEl.innerHTML = "";
+
+    items.forEach((val, idx) => {
+
+        const li = document.createElement("li");
+
+        li.textContent = `Element ${idx} = ${val}`;
+
+        listEl.appendChild(li);
+
+    });
+
+});
+</script>
+
+</body>
+</html>
+
